@@ -1,5 +1,7 @@
+![Shakespeare Ozanın Mirası Banner](assets/shakespeare_banner.png)
 
 # ozanin-mirasi: Kapsamlı Shakespeare Araştırma, Analiz ve Dijital Beşeri Bilimler Arşivi
+
 
 > *"Bütün dünya bir sahnedir... Ve bütün erkekler ve kadınlar sadece birer oyuncu; / Girerler ve çıkarlar. / Ve bir insan kendi zamanında birçok rol oynar."* 
 > — **Size Nasıl Geliyorsa, Perde II, Sahne VII**
