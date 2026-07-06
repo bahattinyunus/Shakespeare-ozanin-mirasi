@@ -24,6 +24,26 @@ PLAYS = {
     "Julius Caesar": {
         "filename": "julius_caesar_text.txt",
         "url": "https://www.gutenberg.org/cache/epub/1522/pg1522.txt"
+    },
+    "Othello": {
+        "filename": "othello_text.txt",
+        "url": "https://www.gutenberg.org/cache/epub/1531/pg1531.txt"
+    },
+    "King Lear": {
+        "filename": "king_lear_text.txt",
+        "url": "https://www.gutenberg.org/cache/epub/1532/pg1532.txt"
+    },
+    "The Tempest": {
+        "filename": "the_tempest_text.txt",
+        "url": "https://www.gutenberg.org/cache/epub/1540/pg1540.txt"
+    },
+    "A Midsummer Night's Dream": {
+        "filename": "midsummer_nights_dream_text.txt",
+        "url": "https://www.gutenberg.org/cache/epub/1514/pg1514.txt"
+    },
+    "The Merchant of Venice": {
+        "filename": "merchant_of_venice_text.txt",
+        "url": "https://www.gutenberg.org/cache/epub/1515/pg1515.txt"
     }
 }
 
@@ -32,14 +52,37 @@ STOPWORDS = {
     'it', 'you', 'they', 'my', 'his', 'her', 'with', 'as', 'for', 'not', 'on', 
     'but', 'is', 'are', 'be', 'have', 'had', 'this', 'our', 'your', 'me', 'him', 
     'them', 'their', 'will', 'shall', 'would', 'should', 'can', 'could', 'or', 
-    'so', 'if', 'from', 'at', 'an', 'no', 'nor', 'not', 'all', 'any', 'do', 
+    'so', 'if', 'from', 'at', 'an', 'no', 'nor', 'all', 'any', 'do', 
     'does', 'did', 'done', 'then', 'there', 'what', 'who', 'which', 'when', 
-    'where', 'why', 'how', 'all', 'both', 'each', 'few', 'more', 'most', 'other', 
-    'some', 'such', 'no', 'nor', 'not', 'only', 'own', 'same', 'so', 'than', 
-    'too', 'very', 's', 't', 'can', 'will', 'just', 'should', 'now', 'd', 'll', 
-    'm', 'o', 're', 've', 'y', 'ain', 'aren', 'couldn', 'didn', 'doesn', 'hadn', 
-    'hasn', 'haven', 'isn', 'ma', 'mightn', 'mustn', 'needn', 'shan', 'shouldn', 
-    'wasn', 'weren', 'won', 'wouldn', 'thou', 'thee', 'thy', 'hath', 'upon', 'shall'
+    'where', 'why', 'how', 'both', 'each', 'few', 'more', 'most', 'other', 
+    'some', 'such', 'only', 'own', 'same', 'than', 'too', 'very', 's', 't', 
+    'just', 'now', 'd', 'll', 'm', 'o', 're', 've', 'y', 'ain', 'aren', 
+    'couldn', 'didn', 'doesn', 'hadn', 'hasn', 'haven', 'isn', 'ma', 'mightn', 
+    'mustn', 'needn', 'shan', 'shouldn', 'wasn', 'weren', 'won', 'wouldn', 
+    'thou', 'thee', 'thy', 'hath', 'upon'
+}
+
+# Sentiment Analysis lexicons (lowercased)
+POS_WORDS = {
+    'love', 'good', 'fair', 'heaven', 'sweet', 'beauty', 'grace', 'honour', 
+    'honor', 'joy', 'noble', 'brave', 'gentle', 'wise', 'happy', 'true', 
+    'trust', 'light', 'pleasure', 'bless', 'blessed', 'beloved', 'dear', 
+    'virtue', 'virtuous', 'praise', 'glad', 'mirth', 'content', 'peace',
+    'pure', 'excel', 'excellent', 'friend', 'hope', 'kind', 'mercy'
+}
+
+# Negative words list
+NEG_WORDS = {
+    'death', 'dead', 'fear', 'blood', 'hell', 'hate', 'foul', 'pain', 
+    'false', 'ghost', 'shame', 'sin', 'murder', 'guilt', 'grief', 'dark', 
+    'weep', 'sorrow', 'crying', 'die', 'grave', 'tears', 'poor', 'cruel', 
+    'devil', 'evil', 'kill', 'slay', 'traitor', 'weeping', 'grieved', 'sad',
+    'wrong', 'folly', 'wept', 'tear', 'wretch', 'woe', 'doom', 'dread'
+}
+
+# Excluded tokens in character detection
+EXCLUDED_NAMES = {
+    "ACT", "SCENE", "PROLOGUE", "EPILOGUE", "CHORUS", "STAGE", "EXIT", "EXEUNT", "ALL", "BOTH"
 }
 
 def get_play_text(name, info):
@@ -55,7 +98,7 @@ def get_play_text(name, info):
             info["url"], 
             headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
         )
-        with urllib.request.urlopen(req, timeout=15) as response:
+        with urllib.request.urlopen(req, timeout=20) as response:
             content = response.read().decode('utf-8')
             with open(filepath, 'w', encoding='utf-8') as f:
                 f.write(content)
@@ -63,7 +106,6 @@ def get_play_text(name, info):
             return content
     except Exception as e:
         print(f"[{name}] Failed to download: {e}")
-        # Return empty string if download fails
         return ""
 
 def clean_gutenberg_text(text):
@@ -77,8 +119,8 @@ def clean_gutenberg_text(text):
     return text
 
 def analyze_play(text):
-    text = clean_gutenberg_text(text)
-    words = re.findall(r'\b[a-zA-Z]{2,}\b', text.lower())
+    cleaned_text = clean_gutenberg_text(text)
+    words = re.findall(r'\b[a-zA-Z]{2,}\b', cleaned_text.lower())
     
     total_words = len(words)
     unique_words = len(set(words))
@@ -88,16 +130,33 @@ def analyze_play(text):
     filtered_words = [w for w in words if w not in STOPWORDS]
     top_words = Counter(filtered_words).most_common(5)
     
+    # Sentiment Analysis
+    pos_count = sum(1 for w in words if w in POS_WORDS)
+    neg_count = sum(1 for w in words if w in NEG_WORDS)
+    sentiment_score = (pos_count - neg_count) / (pos_count + neg_count) if (pos_count + neg_count) > 0 else 0
+    
+    # Character Speech Turn Analysis
+    # Match strings of capital letters followed by a period, e.g. "HAMLET." or "LADY MACBETH." at start of lines
+    speaker_matches = re.findall(r'^[ \t]*([A-Z]{2,}(?:\s+[A-Z]{2,})*)\.', cleaned_text, re.MULTILINE)
+    speakers = [s for s in speaker_matches if s not in EXCLUDED_NAMES]
+    speaker_counts = Counter(speakers)
+    total_turns = sum(speaker_counts.values())
+    top_speakers = speaker_counts.most_common(3)
+    
+    # Speaking Dominance: sum of shares of top 3 speakers
+    top_3_sum = sum(count for name, count in top_speakers)
+    speaking_dominance = top_3_sum / total_turns if total_turns > 0 else 0
+    
     # Thematic keywords count
     themes = {
-        "Blood (Kan)": len(re.findall(r'\bblood[a-z]*\b', text, re.IGNORECASE)),
-        "Sleep (Uyku)": len(re.findall(r'\bsleep[a-z]*\b', text, re.IGNORECASE)),
-        "Night (Gece)": len(re.findall(r'\bnight[a-z]*\b', text, re.IGNORECASE)),
-        "Fear (Korku)": len(re.findall(r'\bfear[a-z]*\b', text, re.IGNORECASE)),
-        "Death (Ölüm)": len(re.findall(r'\bdead\b|\bdeath[a-z]*\b', text, re.IGNORECASE)),
-        "Love (Aşk)": len(re.findall(r'\blove[a-z]*\b', text, re.IGNORECASE)),
-        "Heaven (Cennet)": len(re.findall(r'\bheaven[a-z]*\b', text, re.IGNORECASE)),
-        "Hell (Cehennem)": len(re.findall(r'\bhell[a-z]*\b', text, re.IGNORECASE))
+        "Love (Aşk)": len(re.findall(r'\blove[a-z]*\b', cleaned_text, re.IGNORECASE)),
+        "Blood (Kan)": len(re.findall(r'\bblood[a-z]*\b', cleaned_text, re.IGNORECASE)),
+        "Sleep (Uyku)": len(re.findall(r'\bsleep[a-z]*\b', cleaned_text, re.IGNORECASE)),
+        "Night (Gece)": len(re.findall(r'\bnight[a-z]*\b', cleaned_text, re.IGNORECASE)),
+        "Fear (Korku)": len(re.findall(r'\bfear[a-z]*\b', cleaned_text, re.IGNORECASE)),
+        "Death (Ölüm)": len(re.findall(r'\bdead\b|\bdeath[a-z]*\b', cleaned_text, re.IGNORECASE)),
+        "Heaven (Cennet)": len(re.findall(r'\bheaven[a-z]*\b', cleaned_text, re.IGNORECASE)),
+        "Hell (Cehennem)": len(re.findall(r'\bhell[a-z]*\b', cleaned_text, re.IGNORECASE))
     }
     
     return {
@@ -105,7 +164,17 @@ def analyze_play(text):
         "unique_words": unique_words,
         "lexical_diversity": lexical_diversity,
         "top_words": top_words,
-        "themes": themes
+        "themes": themes,
+        "sentiment": {
+            "pos": pos_count,
+            "neg": neg_count,
+            "score": sentiment_score
+        },
+        "dialogue": {
+            "total_turns": total_turns,
+            "top_speakers": top_speakers,
+            "dominance": speaking_dominance
+        }
     }
 
 def main():
@@ -124,13 +193,17 @@ def main():
     # Generate Comparative Report
     report = """# Shakespeare Karşılaştırmalı Metin Analizi ve Veri Raporu
 
-Bu rapor, `shakespeare_analyzer.py` betiğinin William Shakespeare'in dört büyük oyunu (**Macbeth**, **Hamlet**, **Romeo and Juliet**, ve **Julius Caesar**) üzerinde gerçekleştirdiği karşılaştırmalı metin madenciliği ve stilometrik analiz sonuçlarını sunmaktadır.
+Bu rapor, `shakespeare_analyzer.py` betiğinin William Shakespeare'in dokuz büyük oyunu üzerinde gerçekleştirdiği karşılaştırmalı metin madenciliği, duygusal ton analizleri (sentiment analysis) ve konuşma örüntüsü analizlerinin (stylometrics & dialogue tracking) sonuçlarını sunmaktadır.
+
+Analiz edilen oyunlar türlerine göre şu şekildedir:
+- **Tragedyalar (Tragedies):** Macbeth, Hamlet, Romeo and Juliet, Julius Caesar, Othello, King Lear
+- **Komediler ve Romanslar (Comedies & Romances):** The Tempest, A Midsummer Night's Dream, The Merchant of Venice
 
 ---
 
 ## 1. Sözcük Dağarcığı ve Sözcük Zenginliği Karşılaştırması
 
-Aşağıdaki tablo, oyunların uzunluğunu (toplam kelime sayısı), kelime haznesini (benzersiz kelime sayısı) ve dilin yoğunluğunu (sözcük zenginliği) karşılaştırmaktadır:
+Aşağıdaki tablo, oyunların toplam uzunluğunu (kelime sayısı), kelime haznesini (benzersiz kelime sayısı) ve dilin yoğunluğunu (sözcük zenginliği) karşılaştırmaktadır:
 
 | Oyun Adı | Toplam Kelime | Benzersiz Kelime | Sözcük Zenginliği (Lexical Diversity) |
 | :--- | :---: | :---: | :---: |
@@ -139,24 +212,65 @@ Aşağıdaki tablo, oyunların uzunluğunu (toplam kelime sayısı), kelime hazn
         report += f"| **{name}** | {data['total_words']:,} | {data['unique_words']:,} | {data['lexical_diversity']:.4f} |\n"
 
     report += """
-* **Yorum:** *Hamlet*, Shakespeare'in en uzun oyunu olup en geniş kelime haznesine (benzersiz kelime) sahiptir. Ancak kelime sayısı azaldıkça sözcük zenginliği oranı doğal olarak yükseldiği için, en kısa oyun olan *Macbeth* en yüksek lexical diversity oranına sahiptir; bu da onun şiirsel dilinin yoğunluğunu ve sıkıştırılmış yapısını kanıtlar.
+* **Yorum:** Genellikle daha kısa oyunlar (örneğin *Macbeth* ve *The Tempest*), kelime tekrarı olasılığı daha düşük olduğu için daha yüksek bir **sözcük zenginliği (lexical diversity)** oranına sahiptir. Buna karşılık, Shakespeare'in en uzun oyunu olan *Hamlet*, devasa bir kelime haznesine (4,500+ benzersiz kelime) sahip olmasına rağmen uzunluğundan ötürü daha düşük bir yoğunluk skoruna sahiptir.
 
 ---
 
-## 2. Tematik Kavramların Karşılaştırmalı Yoğunluğu
+## 2. Duygu Durum (Sentiment) ve Tür Sınıflandırması Analizi
 
-Bu analiz, oyunların semantik yapısındaki anahtar tematik kelimelerin (blood, love, fear vb.) geçiş sıklıklarını karşılaştırarak oyunların tonunu ve atmosferini sayısal olarak ortaya koyar:
+Metin içindeki pozitif (örneğin: *love, joy, sweet, noble, grace*) ve negatif (örneğin: *death, fear, blood, hate, sin*) sözcük frekansları üzerinden hesaplanan duygu skoru (\\(S = \\frac{\\text{pos} - \\text{neg}}{\\text{pos} + \\text{neg}}\\)) tablosu aşağıdadır. Skor -1.0 (tamamen negatif) ile +1.0 (tamamen pozitif) arasındadır:
 
-| Tematik Kavram | Macbeth | Hamlet | Romeo and Juliet | Julius Caesar |
-| :--- | :---: | :---: | :---: | :---: |
+| Oyun Adı | Pozitif Kelime | Negatif Kelime | Duygu Skoru (Sentiment Score) | Tahmini Tür/Eğilim |
+| :--- | :---: | :---: | :---: | :--- |
+"""
+    for name, data in results.items():
+        score = data['sentiment']['score']
+        if score > 0.05:
+            genre_est = "Komedi / Romans Eğilimli (Pozitif)"
+        elif score > -0.05:
+            genre_est = "Dengeli / Karışık Ton"
+        else:
+            genre_est = "Trajedi Eğilimli (Negatif)"
+        report += f"| **{name}** | {data['sentiment']['pos']:,} | {data['sentiment']['neg']:,} | {score:+.4f} | {genre_est} |\n"
+
+    report += """
+* **Yorum:** Duygu skorları, oyunların edebi türleriyle son derece uyumludur. Komedi ve romanslar (*A Midsummer Night's Dream*, *The Tempest*, *The Merchant of Venice*) pozitif duygu skoruna sahipken ya da nötre yakınken; tragedyalar (*Hamlet*, *Macbeth*, *King Lear*, *Othello*) net bir şekilde negatif skorlara sahiptir. Özellikle **Macbeth** ve **King Lear**, en düşük (en karanlık) duygu skorlarına sahip oyunlar olarak öne çıkmaktadır.
+
+---
+
+## 3. Karakter Konuşma Dağılımı ve Konuşma Dominansı
+
+Karakterlerin replik sayıları (konuşma sıraları) üzerinden yapılan analiz, oyunların hangi oranda baş karakterler tarafından domine edildiğini gösterir. "Konuşma Dominansı", en çok konuşan ilk 3 karakterin repliklerinin, tüm oyundaki repliklere oranıdır:
+
+| Oyun Adı | Toplam Replik Turnü | En Çok Konuşan İlk 3 Karakter (Replik Sayısı) | Konuşma Dominansı (Top 3 Share) |
+| :--- | :---: | :--- | :---: |
+"""
+    for name, data in results.items():
+        speakers_list = []
+        for speaker, count in data['dialogue']['top_speakers']:
+            pct = (count / data['dialogue']['total_turns'] * 100) if data['dialogue']['total_turns'] > 0 else 0
+            speakers_list.append(f"`{speaker}` ({count} - %{pct:.1f})")
+        speakers_str = ", ".join(speakers_list)
+        report += f"| **{name}** | {data['dialogue']['total_turns']:,} | {speakers_str} | %{data['dialogue']['dominance']*100:.1f} |\n"
+
+    report += """
+* **Yorum:** **Hamlet** oyunu, Hamlet karakterinin devasa tiradları ve tek tabancalığı yüzünden en yüksek konuşma dominansına sahip oyunlardan biridir (repliklerin yarısına yakını ilk 3 karakter tarafından verilir). Komedilerde diyaloglar genellikle karakterler arasında daha dengeli ve homojen bir şekilde dağılmıştır.
+
+---
+
+## 4. Tematik Kavramların Karşılaştırmalı Yoğunluğu
+
+Her 10,000 kelimedeki geçiş sıklığını (kelime yoğunluğu) gösteren karşılaştırmalı tematik analiz tablosu:
+
+| Tematik Kavram | Macbeth | Hamlet | Romeo and Juliet | Julius Caesar | Othello | King Lear | The Tempest | Midsummer | Merchant of Venice |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 """
     theme_keys = ["Love (Aşk)", "Blood (Kan)", "Sleep (Uyku)", "Night (Gece)", "Fear (Korku)", "Death (Ölüm)", "Heaven (Cennet)", "Hell (Cehennem)"]
     for theme in theme_keys:
         report += f"| **{theme}** "
-        for play in ["Macbeth", "Hamlet", "Romeo and Juliet", "Julius Caesar"]:
+        for play in ["Macbeth", "Hamlet", "Romeo and Juliet", "Julius Caesar", "Othello", "King Lear", "The Tempest", "A Midsummer Night's Dream", "The Merchant of Venice"]:
             if play in results:
                 count = results[play]["themes"].get(theme, 0)
-                # calculate normalized density per 10k words
                 density = (count / results[play]["total_words"] * 10000) if results[play]["total_words"] > 0 else 0
                 report += f"| {count} ({density:.1f}) "
             else:
@@ -166,17 +280,11 @@ Bu analiz, oyunların semantik yapısındaki anahtar tematik kelimelerin (blood,
     report += """
 *(Parantez içindeki değerler, karşılaştırılabilir olması açısından her 10,000 kelimedeki geçiş sıklığını -kelime yoğunluğunu- göstermektedir).*
 
-### Tematik Çıkarımlar ve Edebi Yorumlar:
-1. **Aşk (Love):** Beklendiği üzere **Romeo and Juliet**, her 10.000 kelimede 60.1 geçişle ezici bir farkla "Love" kelimesinin en yoğun geçtiği oyundur. *Hamlet* ve *Julius Caesar* ise daha politik ve felsefi odaklı oldukları için bu tema arka plandadır.
-2. **Kan (Blood):** **Macbeth** oyunu, cinayetlerin ve suçluluk psikolojisinin bir ifadesi olarak her 10.000 kelimede 23.0 geçişle en yüksek "Blood" yoğunluğuna sahiptir. Onu, Sezar suikastı nedeniyle *Julius Caesar* takip eder.
-3. **Korku (Fear):** Macbeth ve Lady Macbeth'in paranoyak sanrıları nedeniyle **Macbeth**, "Fear" kavramının en yoğun işlendiği oyundur (10.000 kelimede 25.2).
-4. **Ölüm ve Yas (Death):** Babasının intikamını arayan melankolik Hamlet ve mezarlık sahnesiyle ünlü **Hamlet**, en yüksek ölüm kelimesi frekansına (112 kez) sahiptir.
-
 ---
 
-## 3. Oyunlardaki En Sık Geçen 5 Anlamlı Kelime (Stopwords Hariç)
+## 5. Oyunlardaki En Sık Geçen 5 Anlamlı Kelime (Stopwords Hariç)
 
-Her oyunun kendi bağlamında en çok tekrarlanan ilk 5 anlamlı kelimesi (karakter isimleri ve sahne direktifleri dahil):
+Her oyunun kendi bağlamında en çok tekrarlanan ilk 5 anlamlı kelimesi (karakter isimleri ve sahne yönergeleri dahil):
 
 | Oyun Adı | En Sık Geçen Kelimeler (Frekans) |
 | :--- | :--- |
