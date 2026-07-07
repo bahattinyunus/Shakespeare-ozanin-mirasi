@@ -103,6 +103,26 @@ Hamlet'in "stratejik deli taklidi" ile Lear'ın tahtını kaybettikten sonra fı
 > *"Aptal kendini bilge sanır, ama bilge adam kendinin aptal olduğunu bilir."*
 > — **Size Nasıl Geliyorsa, Perde V, Sahne I**
 
+### Aşk ve Sevginin Sınırları Üzerine
+
+> *"Ama dur! Hangi ışık süzülüyor şu pencereden? / Orası doğu, Juliet de güneşi oranın! / Yüksel ey güzel güneş, öldür şu kıskanç ayı..."*
+> — **Romeo ve Juliet, Perde II, Sahne II**
+
+### Korku ve Cesaret Üzerine
+
+> *"Korkaklar ecelleri gelmeden önce defalarca ölürler; / Cesurlar ise ölümü sadece bir kez tadarlar. / İnsanların kaçınılmaz olan ölümden korkmalarına / Şaşıyorum doğrusu, günü gelince gelecektir nasıl olsa."*
+> — **Julius Caesar, Perde II, Sahne II**
+
+### Adalet ve Merhametin Doğası Üzerine
+
+> *"Merhametin doğasında zorlama yoktur; / Gökten süzülen tatlı bir yağmur gibi damlar yeryüzüne. / İki kat kutsaldır merhamet: / Hem vereni kutsar, hem de alanı..."*
+> — **Venedik Taciri, Perde IV, Sahne I**
+
+### Kader, Fırsatlar ve Zaman Üzerine
+
+> *"İnsan işlerinde de bir gelgit vardır; / Sel vakti yakalandığında insanı servete götürür; / Kaçırılırsa eğer, hayat yolculuğunun tümü / Sığlıklara ve sefalete mahkûm olur."*
+> — **Julius Caesar, Perde IV, Sahne III**
+
 ---
 
 ## 🛠️ Araştırma Metodolojisi ve Dijital Yaklaşımlar
