@@ -1,3 +1,5 @@
+![Komediler ve Romanslar Banner](../assets/comedy_banner.png)
+
 # Bir Yaz Gecesi Rüyası: Yeşil Dünya, Kaos ve Aşkın Sihri
 
 1595-1596 yıllarında yazılan *Bir Yaz Gecesi Rüyası*, William Shakespeare'in en popüler ve sahnelenmesi en keyifli erken dönem komedilerinden biridir. Eser, mitolojiyi, İngiliz folklöründeki peri masallarını ve tiyatro üzerine yapılan meta-anlatıları harmanlayarak gerçek ile rüya, mantık ile aşk arasındaki ince çizgiyi sorgular.

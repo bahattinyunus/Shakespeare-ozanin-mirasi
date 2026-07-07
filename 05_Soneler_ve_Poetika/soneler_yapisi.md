@@ -1,3 +1,5 @@
+![Soneler ve Poetika Banner](../assets/sonnets_banner.png)
+
 # Shakespearean Sone Yapısı ve Poetika
 
 William Shakespeare'in 1609 yılında yayımlanan 154 sonelik derlemesi, İngiliz lirik şiirinin en önemli başyapıtlarından biridir. Ozan, bu sonelerde aşk, güzellik, ölüm, ihanet ve zamanın yıkıcılığı gibi evrensel temaları son derece disiplinli ve yenilikçi bir poetik yapıyla ele alır.

@@ -1,3 +1,5 @@
+![Tragedyalar Banner](../assets/tragedy_banner.png)
+
 # Hamlet: Eylemsizlik, Delilik ve Varoluşsal Kriz
 
 *Hamlet, Danimarka Prensi Trajedisi*, William Shakespeare'in en uzun, en çok tartışılan ve modern tiyatro ile felsefe üzerinde en derin izleri bırakmış oyunudur. Yaklaşık 1600-1601 yıllarında yazılan bu eser, intikam trajedisi (revenge tragedy) kalıplarını kullanarak insan bilincinin en karmaşık labirentlerini keşfeder.

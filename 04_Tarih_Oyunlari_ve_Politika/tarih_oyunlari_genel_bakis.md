@@ -1,3 +1,5 @@
+![Tarih Oyunları Banner](../assets/history_banner.png)
+
 # Shakespeare'in Tarih Oyunları: Siyaset, Meşruiyet ve Krallığın İlahi Hakkı
 
 William Shakespeare'in 37 oyunluk külliyatının yaklaşık üçte birini oluşturan **Tarih Oyunları** (History Plays), 15. yüzyıl İngiltere'sindeki taht kavgalarını ve iç savaşları (Güller Savaşı) konu alır. Bu oyunlar, sadece geçmişi anlatan kronikler değil; iktidarın doğasını, krallık makamının meşruiyetini ve devletin teolojik yapısını sorgulayan derin politik felsefe metinleridir.

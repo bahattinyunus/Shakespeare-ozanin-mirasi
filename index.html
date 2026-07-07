@@ -49,11 +49,12 @@
         header {
             position: relative;
             background: linear-gradient(180deg, rgba(10, 11, 16, 0.7) 0%, rgba(18, 20, 32, 1) 100%), 
-                        url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1471&auto=format&fit=crop') no-repeat center center/cover;
+                        url('assets/tragedy_banner.png') no-repeat center center/cover;
             padding: 4rem 2rem 2rem 2rem;
             text-align: center;
             border-bottom: 2px solid var(--accent-gold);
             box-shadow: var(--shadow-premium);
+            transition: background 0.5s ease-in-out;
         }
 
         .header-content {
@@ -1267,6 +1268,22 @@
             document.getElementById(tabId).classList.add('active');
             evt.currentTarget.classList.add('active');
             
+            // Dynamic Header Background Transition
+            const header = document.querySelector('header');
+            let bannerImg = 'assets/tragedy_banner.png'; // default
+            if (tabId === 'archive') {
+                bannerImg = 'assets/tragedy_banner.png';
+            } else if (tabId === 'analytics') {
+                bannerImg = 'assets/history_banner.png';
+            } else if (tabId === 'sonnets') {
+                bannerImg = 'assets/sonnets_banner.png';
+            } else if (tabId === 'rhetoric') {
+                bannerImg = 'assets/tragedy_banner.png';
+            } else if (tabId === 'generator') {
+                bannerImg = 'assets/comedy_banner.png';
+            }
+            header.style.background = `linear-gradient(180deg, rgba(10, 11, 16, 0.7) 0%, rgba(18, 20, 32, 1) 100%), url('${bannerImg}') no-repeat center center/cover`;
+
             // Re-render chart inside tab to ensure correct dimensions
             if (tabId === 'analytics') {
                 setTimeout(() => {
