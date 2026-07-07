@@ -38,6 +38,20 @@ ozanin-mirasi/
 
 ---
 
+## 🖥️ İnteraktif Arşiv ve Analiz Paneli (Interactive Dashboard)
+
+Proje verilerini, stilometri grafiklerini ve dilbilim analizlerini görselleştiren modern, tarayıcı üzerinden doğrudan çalıştırılabilen **[index.html](index.html)** paneli eklenmiştir. Panel şu özellikleri barındırır:
+
+1. **📚 Kütüphane Arşivi:** Depodaki 8 ana araştırma klasörüne ve içindeki `.md` raporlarına doğrudan tarayıcı üzerinden hızlı erişim.
+2. **📊 Metin Analitiği:** Dokuz büyük oyundaki toplam/benzersiz kelime sayısını, duygu skorlarını (sentiment), konuşma dominansını ve Love, Blood, Sleep gibi tematik kavram yoğunluklarını gösteren etkileşimli **Chart.js** grafikleri.
+3. **✍️ Sone ve Vezin Laboratuvarı:** Ozanın ünlü sonelerini (Sone 18, 73, 116, 130) okuma ve her bir dizenin **İambik Pentameter** veznini (vurgulu/vurgusuz heceler) etkileşimli olarak test etme arayüzü.
+4. **🎭 Retorik & Bilgi Yarışması:** Shakespeare'in en sık kullandığı 8 klasik retorik figürünün (Chiasmus, Hendiadys, Malapropism vb.) tanımları ve replikler üzerinden bunları tahmin etmenizi sağlayan bir mini quiz oyunu.
+5. **💬 Hakaret & Dil Paneli:** Modern İngilizceyi Elizabeth dönemi İngilizcesine çeviren küçük bir çevirmen ile tarihi hakaret ve övgüleri rastgele üreten bir jeneratör.
+
+> **Nasıl Çalıştırılır?** Proje ana dizinindeki [index.html](file:///g:/Di%C4%9Fer%20bilgisayarlar/Diz%C3%BCst%C3%BC%20Bilgisayar%C4%B1m/github%20repolar%C4%B1m/Shakespeare-ozanin-mirasi/index.html) dosyasını herhangi bir modern tarayıcıda çift tıklayarak doğrudan açıp etkileşime başlayabilirsiniz. Hiçbir harici kütüphane kurulumu gerektirmez.
+
+---
+
 ## 🧠 Tematik Omurga ve Felsefi Dayanaklar
 
 Proje kapsamındaki araştırmalar, Shakespeare külliyatını boydan boya kat eden şu dört temel eksen etrafında şekillenmektedir:
