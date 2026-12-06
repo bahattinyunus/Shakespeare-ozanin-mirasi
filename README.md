@@ -153,3 +153,7 @@ Bu arşiv, kolektif bir zihnin ürünü olarak büyüyecektir. Katkıda bulunmak
 ```
 
 ```
+
+<p align="center">
+  <sub>Design by <strong>Arat Dynamics</strong></sub>
+</p>
