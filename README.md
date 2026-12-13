@@ -158,6 +158,8 @@ Bu arşiv, kolektif bir zihnin ürünü olarak büyüyecektir. Katkıda bulunmak
 
 <!-- ARAT-DYNAMICS-BRAND -->
 <div align="center">
-<sub><a href="https://github.com/ARAT-DYNAMICS"><strong>Arat Dynamics</strong></a> · <a href="https://github.com/bahattinyunus"><strong>Bahattin Yunus ÇETİN</strong></a> · Building What Comes Next · Tasarım &amp; Mühendislik · <a href="#readme">↑ Başa Dön</a></sub>
+<img src="./assets/arat-dynamics-footer.svg" width="100%" alt="Shakespeare-ozanin-mirasi — Arat Dynamics" />
+<br/>
+<sub><a href="https://github.com/ARAT-DYNAMICS"><strong>Arat Dynamics</strong></a> · <a href="https://github.com/bahattinyunus"><strong>Bahattin Yunus ÇETİN</strong></a> · Building What Comes Next · <a href="#readme">↑ Başa Dön</a></sub>
 </div>
 <!-- /ARAT-DYNAMICS-BRAND -->
